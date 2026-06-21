@@ -1,0 +1,567 @@
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+
+}
+
+
+body{
+
+position: relative;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+
+/* Red + Black gradient background */
+background: linear-gradient(
+135deg,
+#000000 0%,
+#1a0000 40%,
+#330000 60%,
+#000000 100%
+);
+
+/* smooth animation feel */
+background-size: 400% 400%;
+animation: bgMove 8s ease infinite;
+
+}
+
+/* background animation */
+@keyframes bgMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+
+.container{
+
+width:600px;
+
+background:#111;
+
+padding:35px;
+
+border-radius:20px;
+
+border:1px solid #ff1a1a;
+
+box-shadow:
+
+0 0 25px rgba(255,0,0,0.4);
+
+}
+
+
+
+header{
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+
+
+header h1{
+
+font-size:40px;
+
+color:#ff1a1a;
+
+letter-spacing:3px;
+
+}
+
+
+
+header p{
+
+color:#aaa;
+
+margin-top:10px;
+
+}
+
+
+
+.add-task{
+
+display:flex;
+
+gap:10px;
+
+}
+
+
+
+input{
+
+flex:1;
+
+padding:15px;
+
+background:#050505;
+
+border:1px solid #ff1a1a;
+
+color:white;
+
+border-radius:8px;
+
+outline:none;
+
+}
+
+
+
+button{
+
+background:#ff1a1a;
+
+color:white;
+
+border:none;
+
+padding:12px 18px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+background:#cc0000;
+
+}
+
+
+
+.filters{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+margin:25px 0;
+
+}
+
+
+
+.filters button{
+
+background:#1a1a1a;
+
+border:1px solid red;
+
+}
+
+
+
+li{
+
+list-style:none;
+
+background:#181818;
+
+padding:15px;
+
+margin:12px 0;
+
+border-radius:10px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+border-left:4px solid red;
+
+}
+
+
+
+.completed{
+
+text-decoration:line-through;
+
+opacity:.5;
+
+}
+
+
+
+.delete{
+
+background:#990000;
+
+}
+
+
+
+.edit{
+
+background:#333;
+
+margin-right:10px;
+
+}
+
+li span{
+
+cursor:pointer;
+
+}
+
+.stats{
+
+display:flex;
+
+justify-content:space-around;
+
+margin:25px 0;
+
+}
+
+
+
+.stats div{
+
+background:#181818;
+
+padding:15px;
+
+border-radius:12px;
+
+text-align:center;
+
+width:30%;
+
+border:1px solid red;
+
+}
+
+
+
+.stats h2{
+
+color:red;
+
+}
+
+
+
+.stats p{
+
+color:#aaa;
+
+margin-top:5px;
+
+}
+
+
+
+.progress-container{
+
+height:12px;
+
+background:#222;
+
+border-radius:10px;
+
+overflow:hidden;
+
+margin-bottom:25px;
+
+}
+
+
+
+.progress-bar{
+
+height:100%;
+
+width:0%;
+
+background:red;
+
+transition:.5s;
+
+}
+
+body::before{
+
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background: radial-gradient(
+circle at center,
+rgba(255,0,0,0.15),
+transparent 60%
+);
+
+pointer-events:none;
+
+}
+
+select{
+padding:12px;
+border-radius:8px;
+border:1px solid red;
+background:#111;
+color:white;
+outline:none;
+}
+
+.high{
+border-left:5px solid red;
+box-shadow:0 0 10px red;
+}
+
+.medium{
+border-left:5px solid orange;
+box-shadow:0 0 10px orange;
+}
+
+.low{
+border-left:5px solid gray;
+}
+
+.priority-badge{
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-left: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Priority colors */
+.priority-badge.high{
+    background: red;
+    color: white;
+}
+
+.priority-badge.medium{
+    background: orange;
+    color: black;
+}
+
+.priority-badge.low{
+    background: gray;
+    color: white;
+}
+
+li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-text{
+    flex: 1;
+}
+
+.task-item{
+
+cursor:grab;
+
+}
+
+
+.task-item:active{
+
+cursor:grabbing;
+
+opacity:0.6;
+
+}
+
+.search-box{
+
+margin-top:20px;
+
+}
+
+
+.search-box input{
+
+width:100%;
+
+padding:15px;
+
+background:#050505;
+
+border:1px solid red;
+
+border-radius:8px;
+
+color:white;
+
+outline:none;
+
+}
+
+.overdue{
+
+    border-left:5px solid red;
+
+    box-shadow:0 0 15px red;
+
+}
+
+
+.overdue::after{
+
+    content:"OVERDUE";
+
+    color:red;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+@media(max-width:768px){
+
+
+    .container{
+
+        width:90%;
+
+        padding:20px;
+
+    }
+
+
+    .add-task{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+
+    .add-task input,
+    .add-task select,
+    .add-task button{
+
+        width:100%;
+
+    }
+
+
+
+    .stats{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+
+
+    .filters{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+
+
+    .filters button{
+
+        width:100%;
+
+    }
+
+
+
+    li{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+
+
+    li div{
+
+        width:100%;
+
+        display:flex;
+
+        justify-content:space-between;
+
+    }
+
+
+}
+
+.light-mode{
+
+    background:white;
+
+    color:black;
+
+}
+
+
+.light-mode .container{
+
+    background:#f2f2f2;
+
+}
+
+
+.light-mode input,
+.light-mode select{
+
+    background:white;
+
+    color:black;
+
+}
+

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>To Do List</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<header>
+
+<h1>TO DO LIST</h1>
+
+<p>Manage your daily tasks efficiently</p>
+
+</header>
+
+<button id="themeBtn">
+🌙 Change Theme
+</button>
+
+
+
+<div class="add-task">
+
+<input 
+type="text"
+id="taskInput"
+placeholder="Enter your task..."
+>
+
+<select id="priority">
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+</select>
+
+<input 
+type="date"
+id="dueDate"
+>
+
+<button id="addBtn">
+Add Task
+</button>
+
+</div>
+
+<div class="search-box">
+
+<input 
+type="text"
+id="searchInput"
+placeholder="Search tasks..."
+>
+
+</div>
+
+<div class="stats">
+
+<div>
+<h2 id="totalTasks">0</h2>
+<p>Total</p>
+</div>
+
+
+<div>
+<h2 id="completedTasks">0</h2>
+<p>Completed</p>
+</div>
+
+
+<div>
+<h2 id="remainingTasks">0</h2>
+<p>Remaining</p>
+</div>
+
+</div>
+
+
+
+<div class="progress-container">
+
+<div class="progress-bar" id="progressBar">
+
+</div>
+
+</div>
+
+<button id="notifyBtn">
+Enable Notifications
+</button>
+
+
+<div class="filters">
+
+<button data-filter="all">
+All
+</button>
+
+
+<button data-filter="active">
+Active
+</button>
+
+
+<button data-filter="completed">
+Completed
+</button>
+
+
+</div>
+
+
+
+<div class="task-box">
+
+<ul id="taskList">
+
+</ul>
+
+</div>
+
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
